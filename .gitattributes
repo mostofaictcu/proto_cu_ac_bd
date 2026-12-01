@@ -1,0 +1,8 @@
+# Normalize shell scripts to Unix line endings
+*.sh text eol=lf
+
+# Normalize Docker configuration files
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.conf text eol=lf

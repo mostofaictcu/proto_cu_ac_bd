@@ -1,4 +1,5 @@
 #!/bin/sh
+
 # Start PHP-FPM
 php-fpm82 -D
 

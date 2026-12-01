@@ -10,19 +10,16 @@ RUN apk add --no-cache \
     php82-mbstring \
     && ln -sf /usr/bin/php82 /usr/bin/php
 
-# Configure Nginx server block
 COPY default.conf /etc/nginx/http.d/default.conf
-
-# Pass container environment variables to PHP-FPM workers
 COPY php-fpm-env.conf /etc/php82/php-fpm.d/zz-php-fpm-env.conf
 
-# Copy application code
 COPY index.php /var/www/html/index.php
 
-# Copy entrypoint script
+# Copy and normalize the entrypoint for Windows/Linux compatibility
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh \
+    && chmod +x /entrypoint.sh
 
 EXPOSE 80
 
-ENTRYPOINT ["/entrypoint.sh"]
+ENTRYPOINT ["/bin/sh", "/entrypoint.sh"]
